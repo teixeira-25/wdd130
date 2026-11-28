@@ -13,7 +13,7 @@
 
 body {
     color: var(--text-color);
-    background-color: white;
+    background-color: var(--background-color);
 }
 
 h1,
@@ -36,15 +36,20 @@ footer {
     background-color: var(--primary-color);
 }
 
+header {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    padding: 15px 30px;
+}
+
 header > img {
     width: 100px;
     height: auto;
     justify-self: center;
 }
 
-/* =========================
-NAVIGATION - FLEXBOX
-========================= */
+/* NAVIGATION */
 
 header nav {
     display: flex;
@@ -54,7 +59,7 @@ header nav {
 }
 
 header nav a {
-    color: #17252a;
+    color: var(--text-color);
     text-decoration: none;
     font-weight: bold;
     padding: 10px 15px;
@@ -65,45 +70,55 @@ header nav a:hover {
     border-radius: 5px;
 }
 
-/* =========================
-HERO SECTION
-========================= */
+/* HERO SECTION */
 
 .hero {
+    position: relative;
     max-width: 1000px;
+    height: 350px;
     margin: 20px auto;
     padding: 20px;
     border: 1px solid #555555;
+    background-color: white;
+}
+
+.hero h1 {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
 }
 
 .hero article {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    width: 90%;
     padding: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .hero article p {
-    flex: 1;
     font-size: 1.1rem;
+    padding: 15px;
 }
 
 .hero article img {
-    width: 150px;
+    float: right;
+    width: 200px;
     height: 120px;
     object-fit: cover;
+    margin-left: 15px;
 }
 
-/* =========================
-HISTORY SECTION
-========================= */
+/* HISTORY SECTION */
 
 .history {
     max-width: 1000px;
     margin: 15px auto;
     padding: 25px;
-    background-color: #f1f1f1;
+    background-color: var(--background-color);
     border: 1px solid #999999;
 }
 
@@ -124,9 +139,7 @@ HISTORY SECTION
     object-fit: cover;
 }
 
-/* =========================
-ADVENTURES SECTION
-========================= */
+/* ADVENTURES SECTION */
 
 .adventures {
     max-width: 1100px;
@@ -135,7 +148,7 @@ ADVENTURES SECTION
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
-    background-color: #f1f1f1;
+    background-color: var(--background-color);
     border: 1px solid #999999;
 }
 
@@ -156,13 +169,11 @@ ADVENTURES SECTION
 .adventures figcaption {
     margin-top: 8px;
     font-weight: bold;
-    color: #123c50;
+    color: var(--secondary-color);
     font-size: 0.9rem;
 }
 
-/* =========================
-FOOTER
-========================= */
+/* FOOTER */
 
 footer {
     max-width: 1100px;
@@ -171,27 +182,28 @@ footer {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    background-color: #d9c9f5;
 }
 
 footer p {
     text-align: center;
 }
 
-.social {
+.socialmedia {
     display: flex;
     align-items: center;
     gap: 15px;
 }
 
-.social img {
+.socialmedia a {
+    text-decoration: none;
+}
+
+.socialmedia img {
     width: 30px;
     height: 30px;
 }
 
-/* =========================
-RESPONSIVE DESIGN
-========================= */
+/* RESPONSIVE DESIGN */
 
 @media screen and (max-width: 768px) {
 
@@ -206,13 +218,19 @@ RESPONSIVE DESIGN
         gap: 5px;
     }
 
+    .hero {
+        height: 400px;
+    }
+
     .hero article {
-        flex-direction: column;
+        bottom: 20px;
     }
 
     .hero article img {
         width: 100%;
-        height: 200px;
+        height: 150px;
+        margin: 0 0 10px 0;
+        float: none;
     }
 
     .history-content {
@@ -233,32 +251,7 @@ RESPONSIVE DESIGN
         gap: 20px;
     }
 
-    .social {
+    .socialmedia {
         justify-content: center;
     }
-}
-
-.hero {
-    position: relative;
-}
-
-.hero h1 {
-    position: absolute;
-    top: 20px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-}
-
-.hero article {
-    position: absolute;
-    bottom: 30px;
-    left: 5%;
-    width: 90%;
-}
-
-.hero article img {
-    float: right;
-    width: 200px;
-    margin-left: 15px;
 }
